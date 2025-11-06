@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de API Acadêmica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>API de Rastreamento e Métricas (Teste)</h1>
+    
+    <section id="login-area">
+        <h2>Login</h2>
+        <input type="email" id="email" placeholder="Email (teste@exemplo.com)" value="teste@exemplo.com">
+        <input type="password" id="password" placeholder="Senha (123456)" value="123456">
+        <button onclick="handleLogin()">Logar</button>
+        <p id="login-status"></p>
+    </section>
+
+    <section id="protected-area" style="display: none;">
+        <h2>Ações e Relatórios (JWT Protegido)</h2>
+        <p>Usuário logado: <strong id="logged-user-id"></strong></p>
+
+        <div class="report-buttons">
+            <button onclick="generateReportA()">1. Gerar Relatório A (POST)</button>
+            <button onclick="viewMyLogs()">2. Ver Meus Logs (GET/Métricas)</button>
+        </div>
+
+        <button onclick="handleLogout()">Sair (Limpar Token)</button>
+
+        <hr>
+
+        <h3>Resultado da Última Ação:</h3>
+        <pre id="results-output"></pre>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
